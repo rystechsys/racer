@@ -35,8 +35,8 @@ Open `index.html` in any modern browser and press **Start engine**.
 ## Run it locally
 
 ```bash
-git clone <this-repo-url>
-cd <repo-folder>
+git clone https://github.com/rystechsys/racer.git
+cd racer
 # open index.html in your browser, or serve it:
 python -m http.server 8000   # then visit http://localhost:8000
 ```
@@ -46,6 +46,7 @@ python -m http.server 8000   # then visit http://localhost:8000
 ```
 .
 ├── index.html   # the entire game: markup, styles and JavaScript
+├── CLAUDE.md    # guidance for Claude Code
 └── README.md
 ```
 
@@ -57,3 +58,7 @@ python -m http.server 8000   # then visit http://localhost:8000
 ## Credits
 
 Built with [Claude Code](https://claude.com/claude-code).
+
+## Environment variables
+
+None. The game has no configuration, secrets or backend.

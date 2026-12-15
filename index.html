@@ -50,6 +50,7 @@ addEventListener('resize',size);size();
 const K={};
 addEventListener('keydown',e=>{K[e.key.toLowerCase()]=1;if(e.key.startsWith('Arrow')||e.key===' ')e.preventDefault()});
 addEventListener('keyup',e=>{K[e.key.toLowerCase()]=0});
+addEventListener('blur',()=>{for(const n in K)K[n]=0}); // release held keys when focus is lost
 const T={l:0,r:0,n:0};
 const wrap=document.getElementById('wrap');
 function touches(e){T.l=T.r=0;T.n=e.touches.length>1;for(const t of e.touches){if(t.clientX<W/2)T.l=1;else T.r=1}if(T.n){T.l=T.r=0}}
@@ -171,9 +172,10 @@ function cockpit(){
  x.textAlign='left';x.fillStyle='#fff3e6';x.font=`${Math.max(18,m*.04)}px "Russo One",sans-serif`;
  x.fillText((S.score|0).toLocaleString(),18,40);x.font=`600 14px Barlow,sans-serif`;x.fillStyle='#ffd9c2';x.fillText('Best '+best.toLocaleString(),18,60);
 }
-let last=0;
-function loop(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;if(S.run)update(dt);draw();if(S.run)requestAnimationFrame(loop)}
-function start(){document.getElementById('start').hidden=true;document.getElementById('over').hidden=true;reset();last=performance.now();requestAnimationFrame(loop)}
+let last=0,raf=0;
+function loop(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;if(S.run)update(dt);draw();if(S.run)raf=requestAnimationFrame(loop)}
+// cancel any running loop first so a double trigger (Enter key + button click) can't start two loops
+function start(){document.getElementById('start').hidden=true;document.getElementById('over').hidden=true;cancelAnimationFrame(raf);reset();last=performance.now();raf=requestAnimationFrame(loop)}
 document.getElementById('go').onclick=start;document.getElementById('again').onclick=start;
 addEventListener('keydown',e=>{if(e.key==='Enter'&&!S.run)start()});
 reset();S.run=false;S.spd=100;draw();
